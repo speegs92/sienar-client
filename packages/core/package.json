@@ -19,6 +19,8 @@
 		"@types/react": "^19.2.5",
 		"@types/react-dom": "^19.2.3",
 		"@vitejs/plugin-react": "^5.1.1",
+		"alien-signals": "^3.2.1",
+		"snabbdom": "^3.6.4",
 		"typescript": "~5.9.3",
 		"vite": "^7.2.4"
 	},
@@ -30,7 +32,7 @@
 		"sienar",
 		"react"
 	],
-	"author":"Christian LeVesque <christian@levesque.dev> (https://levesque.dev)",
+	"author": "Christian LeVesque <christian@levesque.dev> (https://levesque.dev)",
 	"license": "Apache-2.0",
 	"bugs": {
 		"url": "https://github.com/speegs92/sienar-client/issues"
