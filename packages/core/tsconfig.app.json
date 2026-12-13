@@ -1,12 +1,13 @@
 {
 	"compilerOptions": {
-		"tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+		"tsBuildInfoFile": "../../node_modules/.tmp/tsconfig.app.tsbuildinfo",
 		"target": "ES2022",
 		"useDefineForClassFields": true,
 		"lib": [
 			"ES2022",
 			"DOM",
-			"DOM.Iterable"
+			"DOM.Iterable",
+			"esnext.disposable"
 		],
 		"module": "ESNext",
 		"types": [
@@ -19,18 +20,13 @@
 		"verbatimModuleSyntax": true,
 		"moduleDetection": "force",
 		"noEmit": true,
-		"jsx": "react-jsx",
 		/* Linting */
 		"strict": true,
 		"noUnusedLocals": true,
 		"noUnusedParameters": true,
 		"erasableSyntaxOnly": true,
 		"noFallthroughCasesInSwitch": true,
-		"noUncheckedSideEffectImports": true,
-		"baseUrl": "./",
-		"paths": {
-			"@sienar/core": ["./src/index.ts"]
-		}
+		"noUncheckedSideEffectImports": true
 	},
 	"include": [
 		"src"
