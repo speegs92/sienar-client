@@ -33,6 +33,18 @@ export abstract class Scope {
 		ctor: Constructor<T>,
 		key?: string
 	): T;
+
+	/**
+	 * Instantiates all registered versions of the service identified by the provided constructor
+	 *
+	 * @param ctor The service constructor
+	 * @param key The service key, if any
+	 * @returns the requested service instances
+	 */
+	abstract getAll<T>(
+		ctor: Constructor<T>,
+		key?: string
+	): T[]
 }
 
 /**
@@ -78,6 +90,17 @@ export class ServiceScope extends Scope {
 		const descriptor = this.#container.getServiceDescriptor(ctor, key ?? '')
 			?? { lifetime: 'transient', type: ctor };
 		return this.#getService(descriptor, key ?? '');
+	}
+
+	/**
+	 * @inheritDoc
+	 */
+	getAll<T>(
+		ctor: Constructor<T>,
+		key?: string
+	): T[] {
+		const descriptors = this.#container.getAllServiceDescriptors(ctor, key ?? '');
+		return descriptors.map(d => this.#getService(d, key ?? ''));
 	}
 
 	#getService<T>(

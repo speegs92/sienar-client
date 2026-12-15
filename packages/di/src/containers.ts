@@ -197,6 +197,18 @@ export abstract class Container {
 	): ServiceDescriptor<T>|undefined;
 
 	/**
+	 * Gets all service descriptors for the given service
+	 *
+	 * @param type The type of the service for which to retrieve the descriptors
+	 * @param key The service key
+	 * @returns all registered service descriptors if any exist, else an empty array
+	 */
+	abstract getAllServiceDescriptors<T>(
+		type: Constructor<T>,
+		key: string
+	): ServiceDescriptor<T>[]
+
+	/**
 	 * Creates a new DI scope for creating service instances
 	 */
 	abstract createScope(): Scope;
@@ -395,6 +407,21 @@ export class ServiceContainer extends Container {
 		}
 
 		return descriptors[descriptors.length - 1];
+	}
+
+	/**
+	 * @inheritDoc
+	 */
+	getAllServiceDescriptors<T>(
+		type: Constructor<T>,
+		key: string
+	): ServiceDescriptor<T>[] {
+		if (!this.#services.has(type)) {
+			return [];
+		}
+
+		const descriptors = this.#services.get(type)![key];
+		return descriptors ?? [];
 	}
 
 	/**
