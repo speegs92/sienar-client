@@ -24,7 +24,7 @@ export interface AsyncDisposable {
 	/**
 	 * Asynchronously disposes any unmanaged resources
 	 */
-	[Symbol.asyncDispose](): void;
+	[Symbol.asyncDispose](): Promise<void>;
 }
 
 /**
@@ -37,11 +37,16 @@ export const AsyncDisposable = {
 }
 
 /**
- * A class constructor with any number of arguments
+ * A concrete class constructor with any number of arguments
  */
-export type Constructor<T> = (new (...args: any[]) => T);
+export type ConcreteConstructor<T> = new (...args: any) => T;
 
 /**
  * An abstract class constructor with any number of arguments
  */
-export type AbstractConstructor<T> = abstract new (...args: any[]) => T;
+export type AbstractConstructor<T> = (abstract new (...args: any) => T);
+
+/**
+ * A concrete or abstract class constructor with any number of arguments
+ */
+export type Constructor<T> = ConcreteConstructor<T> | AbstractConstructor<T>;

@@ -29,7 +29,8 @@
 		"noUncheckedSideEffectImports": true,
 		"baseUrl": ".",
 		"paths": {
-			"@sienar/core": ["./packages/core/src/index.ts"]
+			"@sienar/core": ["./packages/core/src/index.ts"],
+			"@sienar/di": ["./packages/di/src/index.ts"]
 		}
 	},
 	"include": [ "src" ]

@@ -1,0 +1,30 @@
+{
+	"name": "@sienar/di",
+	"version": "0.1.0",
+	"description": "A dependency injection framework",
+	"type": "module",
+	"dependencies": {
+		"@sienar/core": "^0.1.0"
+	},
+	"devDependencies": {
+		"typescript": "^7.0.2",
+		"vite": "^8.4.2"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/speegs92/sienar.git"
+	},
+	"keywords": [
+		"sienar",
+		"framework",
+		"di",
+		"dependency",
+		"injection"
+	],
+	"author": "Christian LeVesque <christian@levesque.dev> (https://levesque.dev)",
+	"license": "Apache-2.0",
+	"bugs": {
+		"url": "https://github.com/speegs92/sienar/issues"
+	},
+	"homepage": "https://sienar.levesque.dev"
+}
