@@ -21,7 +21,7 @@ export abstract class Scope {
 	): T|undefined;
 
 	/**
-	 * Instantiates the service identified by the panyrovided constructor and throws if the service doesn't exist
+	 * Instantiates the service identified by the provided constructor and throws if the service doesn't exist
 	 *
 	 * @param ctor The service constructor
 	 * @param key The service key, if any
