@@ -11,13 +11,8 @@
 			"esnext.decorators"
 		],
 		"module": "ESNext",
-		"typeRoots": [
-			"../../node_modules/@types",
-			"../"
-		],
 		"types": [
-			"vite/client",
-			"core"
+			"vite/client"
 		],
 		"skipLibCheck": true,
 		/* Bundler mode */
