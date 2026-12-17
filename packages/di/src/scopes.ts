@@ -1,5 +1,6 @@
 import { AsyncDisposable, type ConcreteConstructor, type Constructor, Disposable } from '@sienar/core';
 import { ServiceTrackingMetadata, type ServiceDescriptor } from './types.ts';
+import { ServiceNotRegisteredError } from './utils.ts';
 import type { Container } from './containers.ts';
 
 const singletons: Map<Constructor<any>, Record<string, any>> = new Map();
@@ -92,8 +93,11 @@ export class ServiceScope extends Scope {
 		ctor: Constructor<T>,
 		key?: string
 	): T {
-		const descriptor = this.#container.getServiceDescriptor(ctor, key ?? '')
-			?? { lifetime: 'transient', type: ctor };
+		const descriptor = this.#container.getServiceDescriptor(ctor, key ?? '');
+		if (!descriptor) {
+			throw new ServiceNotRegisteredError(ctor, key);
+		}
+
 		return this.#getService(descriptor, key ?? '');
 	}
 
