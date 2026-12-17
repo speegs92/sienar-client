@@ -7,7 +7,7 @@ const singletons: Map<Constructor<any>, Record<string, any>> = new Map();
 /**
  * A scope for tracking and disposing dependency instances
  */
-export abstract class Scope {
+export abstract class Scope implements AsyncDisposable {
 	/**
 	 * Instantiates the service identified by the provided constructor if one exists
 	 *
@@ -45,6 +45,11 @@ export abstract class Scope {
 		ctor: Constructor<T>,
 		key?: string
 	): T[]
+
+	/**
+	 * @inheritDoc
+	 */
+	abstract [Symbol.asyncDispose](): Promise<void>;
 }
 
 /**
