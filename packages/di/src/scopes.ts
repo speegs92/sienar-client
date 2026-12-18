@@ -3,7 +3,7 @@ import { ServiceTrackingMetadata, type ServiceDescriptor } from './types.ts';
 import { ServiceNotRegisteredError } from './utils.ts';
 import type { Container } from './containers.ts';
 
-const singletons: Map<Constructor<any>, Record<string, any>> = new Map();
+const singletons: Map<ServiceDescriptor<any>['factory'], Record<string, any>> = new Map();
 
 /**
  * A scope for tracking and disposing dependency instances
@@ -58,7 +58,7 @@ export abstract class Scope implements AsyncDisposable {
  */
 export class ServiceScope extends Scope {
 	#container: Container;
-	#scoped: Map<Constructor<any>, Record<string, any>> = new Map();
+	#scoped: Map<ServiceDescriptor<any>['factory'], Record<string, any>> = new Map();
 	#orderedServices: any[] = [];
 
 	/**
@@ -118,20 +118,20 @@ export class ServiceScope extends Scope {
 	): T {
 		switch (descriptor.lifetime) {
 			case 'singleton':
-				if (!singletons.has(descriptor.type!)) {
-					singletons.set(descriptor.type!, {});
+				if (!singletons.has(descriptor.factory)) {
+					singletons.set(descriptor.factory, {});
 				}
 
-				const keyedSingletons = singletons.get(descriptor.type!)!;
+				const keyedSingletons = singletons.get(descriptor.factory)!;
 				keyedSingletons[key] ??= this.#createService(descriptor);
 
 				return keyedSingletons[key];
 			case 'scoped':
-				if (!this.#scoped.has(descriptor.type!)) {
-					this.#scoped.set(descriptor.type!, {});
+				if (!this.#scoped.has(descriptor.factory)) {
+					this.#scoped.set(descriptor.factory, {});
 				}
 
-				const keyedScoped = this.#scoped.get(descriptor.type!)!;
+				const keyedScoped = this.#scoped.get(descriptor.factory)!;
 				if (!keyedScoped[key]) {
 					keyedScoped[key] = this.#createService(descriptor);
 					this.#orderedServices.push(keyedScoped[key]);
@@ -146,16 +146,16 @@ export class ServiceScope extends Scope {
 	}
 
 	#createService<T>(descriptor: ServiceDescriptor<T>): T {
-		if (descriptor.factory) {
+		if (descriptor.type === 'factory') {
 			return descriptor.factory(this);
 		}
 
-		const meta = descriptor.type![Symbol.metadata];
+		const meta = descriptor.factory[Symbol.metadata];
 		if (!(meta instanceof ServiceTrackingMetadata)) {
-			return new (descriptor.type as ConcreteConstructor<T>)();
+			return new (descriptor.factory as ConcreteConstructor<T>)();
 		}
 
-		const instance = new (descriptor.type as ConcreteConstructor<T>);
+		const instance = new (descriptor.factory as ConcreteConstructor<T>);
 
 		for (let prop in meta.services) {
 			const injectedData = meta.services[prop];

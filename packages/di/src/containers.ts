@@ -245,7 +245,8 @@ export class ServiceContainer extends Container {
 			key,
 			{
 				lifetime,
-				type: service
+				type: 'constructor',
+				factory: service
 			}
 		);
 
@@ -266,6 +267,7 @@ export class ServiceContainer extends Container {
 			key,
 			{
 				lifetime,
+				type: 'factory',
 				factory
 			}
 		);
@@ -287,7 +289,8 @@ export class ServiceContainer extends Container {
 			key,
 			{
 				lifetime,
-				type: serviceImplementation
+				type: 'constructor',
+				factory: serviceImplementation
 			}
 		);
 

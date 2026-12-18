@@ -12,11 +12,35 @@ export type Lifetime =
 /**
  * The data needed to instantiate a service
  */
-export interface ServiceDescriptor<T> {
-	lifetime: Lifetime;
-	type?: Constructor<T>;
-	factory?: ServiceFactory<T>;
-}
+export type ServiceDescriptor<T> =
+	& {
+		/**
+		 * The lifetime of the service
+		 */
+		lifetime: Lifetime;
+	}
+	& ({
+		/**
+		 * Discriminator marking the service factory as a constructor
+		 */
+		type: 'constructor';
+
+		/**
+		 * The service implementation constructor
+		 */
+		factory: Constructor<T>;
+	}
+	| {
+		/**
+		 * Discriminator marking the service factory as a factory function
+		 */
+		type: 'factory';
+
+		/**
+		 * The service factory function
+		 */
+		factory: ServiceFactory<T>;
+	});
 
 /**
  * A factory function which instantiates a new service
