@@ -30,7 +30,9 @@
 		"baseUrl": ".",
 		"paths": {
 			"@sienar/core": ["./packages/core/src/index.ts"],
-			"@sienar/di": ["./packages/di/src/index.ts"]
+			"@sienar/di": ["./packages/di/src/index.ts"],
+			"@sienar/app": ["./packages/app/src/index.ts"],
+			"@sienar/browser": ["./packages/browser/src/index.ts"]
 		}
 	},
 	"include": [ "src" ]
