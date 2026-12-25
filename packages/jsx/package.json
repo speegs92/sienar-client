@@ -1,0 +1,38 @@
+{
+	"name": "@sienar/jsx",
+	"version": "0.1.0",
+	"description": "The Sienar JSX implementation",
+	"type": "module",
+	"module": "./dist/sienar-jsx.js",
+	"types": "./dist/index.d.ts",
+	"scripts": {
+		"build": "tsc -b && vite build"
+	},
+	"dependencies": {
+		"@sienar/core": "^0.1.0",
+		"@sienar/di": "^0.1.0",
+		"@sienar/app": "^0.1.0"
+	},
+	"devDependencies": {
+		"@types/node": "^24.10.1",
+		"@typescript/typescript6": "^6.0.2",
+		"typescript": "^7.0.2",
+		"unplugin-dts": "^1.1.2",
+		"vite": "^8.4.2"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/speegs92/sienar.git"
+	},
+	"keywords": [
+		"sienar",
+		"framework",
+		"jsx"
+	],
+	"author": "Christian LeVesque <christian@levesque.dev> (https://levesque.dev)",
+	"license": "Apache-2.0",
+	"bugs": {
+		"url": "https://github.com/speegs92/sienar/issues"
+	},
+	"homepage": "https://sienar.levesque.dev"
+}

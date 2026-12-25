@@ -14,6 +14,7 @@
 		"@sienar/app": "^0.1.0"
 	},
 	"devDependencies": {
+		"@sienar/rendering": "^0.1.0",
 		"@types/node": "^24.10.1",
 		"@typescript/typescript6": "^6.0.2",
 		"typescript": "^7.0.2",

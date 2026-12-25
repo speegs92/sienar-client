@@ -1,0 +1,42 @@
+{
+	"compilerOptions": {
+		"tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+		"target": "ES2022",
+		"useDefineForClassFields": true,
+		"lib": [
+			"ES2022",
+			"DOM",
+			"DOM.Iterable",
+			"esnext.disposable",
+			"esnext.decorators"
+		],
+		"module": "ESNext",
+		"types": [
+			"vite/client"
+		],
+		"skipLibCheck": true,
+		/* Bundler mode */
+		"moduleResolution": "bundler",
+		"allowImportingTsExtensions": true,
+		"verbatimModuleSyntax": true,
+		"moduleDetection": "force",
+		"noEmit": true,
+		/* Linting */
+		"strict": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"erasableSyntaxOnly": true,
+		"noFallthroughCasesInSwitch": true,
+		"noUncheckedSideEffectImports": true,
+		"baseUrl": ".",
+		"paths": {
+			"@sienar/core": ["../core/src/index.ts"],
+			"@sienar/di": ["../di/src/index.ts"],
+			"@sienar/app": ["../app/src/index.ts"],
+			"@sienar/rendering": ["../rendering/src/index.ts"],
+		}
+	},
+	"include": [
+		"src"
+	]
+}

@@ -20,6 +20,7 @@
 		"moduleDetection": "force",
 		"noEmit": true,
 		"jsx": "react-jsx",
+		"jsxImportSource": "@sienar/jsx",
 		/* Linting */
 		"strict": true,
 		"noUnusedLocals": true,
@@ -32,7 +33,9 @@
 			"@sienar/core": ["./packages/core/src/index.ts"],
 			"@sienar/di": ["./packages/di/src/index.ts"],
 			"@sienar/app": ["./packages/app/src/index.ts"],
-			"@sienar/browser": ["./packages/browser/src/index.ts"]
+			"@sienar/browser": ["./packages/browser/src/index.ts"],
+			"@sienar/rendering": ["./packages/rendering/src/index.ts"],
+			"@sienar/jsx/*": ["./packages/jsx/src/*"],
 		}
 	},
 	"include": [ "src" ]
